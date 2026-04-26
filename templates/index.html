@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCI 引用格式检查工具</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>SCI 引用格式检查工具</h1>
+    <p class="subtitle">支持 Vancouver · APA 7th · IEEE · Nature 格式</p>
+  </header>
+
+  <main>
+    <!-- 左栏：输入区 -->
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <h2>粘贴参考文献</h2>
+        <div class="format-row">
+          <label for="format-select">格式：</label>
+          <select id="format-select">
+            <option value="auto">自动识别</option>
+            <option value="Vancouver">Vancouver</option>
+            <option value="APA7">APA 7th</option>
+            <option value="IEEE">IEEE</option>
+            <option value="Nature">Nature</option>
+          </select>
+        </div>
+      </div>
+      <textarea id="input-text" placeholder="将参考文献列表粘贴到此处，每条引用之间用空行分隔...
+
+示例（Vancouver）：
+Smith AB, Jones CD. Effect of X on Y. N Engl J Med. 2023;388(5):456-462.
+
+Brown EF, Wilson GH, Taylor IJ. Analysis of Z. Lancet. 2022;399(10328):891-900."></textarea>
+      <div class="btn-row">
+        <button id="btn-clear" class="btn btn-secondary" onclick="clearAll()">清空</button>
+        <button id="btn-check" class="btn btn-primary" onclick="checkCitations()">检查引用</button>
+      </div>
+      <div class="format-hint" id="format-hint"></div>
+    </section>
+
+    <!-- 右栏：结果区 -->
+    <section class="panel result-panel">
+      <div class="panel-header">
+        <h2>检查结果</h2>
+        <div class="export-row" id="export-row" style="display:none">
+          <button class="btn btn-sm" onclick="copyReport()">复制报告</button>
+          <button class="btn btn-sm" onclick="exportJSON()">导出 JSON</button>
+        </div>
+      </div>
+      <div id="result-summary" class="summary" style="display:none"></div>
+      <div id="result-list"></div>
+      <div id="result-placeholder" class="placeholder">检查结果将显示在此处</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      ⚠ 期刊缩写正确性请自行对照
+      <a href="https://www.ncbi.nlm.nih.gov/nlmcatalog" target="_blank">NLM Catalog</a> /
+      <a href="https://cassi.cas.org/" target="_blank">CASSI</a> 数据库 ·
+      PDF 复制的跨行引用请先手动合并为单行
+    </p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
